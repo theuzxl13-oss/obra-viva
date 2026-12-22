@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Obra Viva — Alto do Jardim Manacá</title>
+<title>Obra Viva — Obras</title>
+<script src="three.min.js"></script>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--muted:#687482;--line:#e3e8ee;--blue:#1769e0;--green:#159947;--amber:#e59a00;--red:#dc3a34;--teal:#0097a7}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -18,11 +19,31 @@ form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label{font-size:1
 .upload{border:2px dashed #b9c9dc;border-radius:16px;padding:20px;text-align:center;background:#f8fbff;margin-bottom:14px}.upload img{max-width:100%;max-height:260px;border-radius:12px;margin-top:12px}
 .scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.scheme div{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.scheme b{display:block;margin-bottom:7px}.scheme span{display:block;color:var(--muted);font-size:12px;line-height:1.7}
 footer{color:var(--muted);text-align:center;padding:24px;font-size:13px}
+.obra-card{cursor:pointer;text-align:left;width:100%;font:inherit}.obra-card:hover{border-color:var(--blue)}.obra-card h3{margin:0 0 4px;font-size:19px}.obra-card p{color:var(--muted);margin:0 0 12px}
+#scene3d{height:560px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#17365c,#0a1a30 70%);position:relative;touch-action:none;cursor:grab}
+#scene3d:active{cursor:grabbing}.scene-hint{position:absolute;left:12px;bottom:12px;color:#cfe6ff;background:rgba(8,25,45,.72);padding:7px 10px;border-radius:999px;font-size:12px;pointer-events:none}
+.scene-labels{position:absolute;inset:0;pointer-events:none;color:#eaf5ff;font-weight:700;font-size:13px;text-shadow:0 1px 8px #000}
+.scene-labels span{position:absolute}.back{margin-bottom:12px}
+@media(max-width:850px){#scene3d{height:480px}}
 @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.buildings{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr 1fr}.live{display:none}}
 @media(max-width:540px){main{padding:12px}.buildings,form{grid-template-columns:1fr}.service{align-items:flex-start;flex-direction:column}}
 </style></head><body>
-<header><div><h1>Obra Viva</h1><p>Alto do Jardim Manacá (Imperador L03) · Torre A, Torre B e Ed. Garagem</p></div><div class="live">● Planilha de dez/26</div></header>
+<header><div><h1>Obra Viva</h1><p>Secretária da obra · toque numa obra para ver em 3D</p></div><div class="live">● Planilha de dez/26</div></header>
 <main>
+<section id="home">
+<h2 style="font-size:24px">Obras</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+<button class="card obra-card" onclick="openWork()">
+<h3>Alto do Jardim Manacá</h3><p>Imperador L03 · Torre A, Torre B e Ed. Garagem</p>
+<strong style="font-size:30px">75,3%</strong><p>realizado acumulado · toque para ver em 3D</p>
+<div class="bar"><i style="width:75.3%"></i></div></button>
+<button class="card obra-card" onclick="openNew()">
+<h3>＋ Nova obra</h3><p>Incluir pela planta e montar o esquema</p>
+<strong style="font-size:30px">＋</strong><p>torres, pavimentos e garagem</p></button>
+</div></section>
+<section id="detail" class="hidden">
+<button class="btn back" onclick="goHome()">← Voltar para as obras</button>
+<h2 style="font-size:24px">Alto do Jardim Manacá <span style="color:var(--muted);font-size:15px">Imperador L03</span></h2>
 <section class="grid">
 <div class="card metric"><small>Realizado acumulado</small><strong>75,3%</strong><div class="bar"><i style="width:75.3%"></i></div></div>
 <div class="card metric"><small>Torre A · previsão</small><strong>81,7%</strong><div class="bar"><i style="width:81.7%;background:var(--green)"></i></div></div>
@@ -36,15 +57,22 @@ footer{color:var(--muted);text-align:center;padding:24px;font-size:13px}
 <button onclick="showTab('equipe',this)">Equipe</button>
 </nav>
 
-<section id="mapa" class="layout">
-<div class="card"><h2>Mapa Vivo da obra</h2><div class="buildings" id="buildings"></div>
-<p style="color:var(--muted);font-size:13px">Torres: térreo, 1º ao 14º pavimento, barrilete e cobertura, conforme as elevações. Garagem: 3º, 2º e 1º nível, térreo, 1º, 2º e 3º pavimento e cobertura, conforme os cortes. A barra de cada pavimento resume os serviços marcados na aba de acompanhamento da planilha.</p></div>
+<section id="mapa">
+<div class="card"><h2>Prédio em 3D · Mapa Vivo</h2>
+<div id="scene3d"><div class="scene-labels"><span style="left:31%;top:10%">TORRE A</span><span style="left:52%;top:10%">TORRE B</span><span style="right:14%;top:58%">ED. GARAGEM</span></div><div class="scene-hint">Arraste para girar · pinça ou rolagem para aproximar</div></div>
+<div class="legend" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13px">
+<span><i class="dot" style="background:#22c55e"></i>Pronto / entregue</span>
+<span><i class="dot" style="background:#f59e0b"></i>Terminando / em andamento</span>
+<span><i class="dot" style="background:#ef4444"></i>Pendente / atrasado</span>
+<span><i class="dot" style="background:#22d3ee"></i>Coletando agora</span></div>
+<p style="color:var(--muted);font-size:13px">As luzinhas piscando mostram o estado de cada pavimento, resumido da planilha de acompanhamento. Torre A e B: térreo, 1º ao 14º, barrilete e cobertura. Garagem: 3 níveis, térreo, 3 pavimentos e cobertura.</p></div>
+<div class="layout" style="margin-top:14px"><div class="card"><h2>Porcentagens da obra</h2><div class="buildings" id="buildings"></div></div>
 <aside class="card"><h2>Leitura da planilha</h2>
 <div class="alert green"><b>Meta do período batida</b><span>Realizado no período: 0,77% · meta: 0,77%</span></div>
 <div class="alert blue"><b>Torre A mais avançada</b><span>Previsão de 81,7%, contra 71,2% da Torre B.</span></div>
 <div class="alert"><b>Área externa é o ponto fraco</b><span>Previsão de apenas 13,4% na planilha.</span></div>
 <div class="alert"><b>Fundação quase fechada</b><span>Previsão de 95,4%.</span></div>
-</aside></section>
+</aside></div></section>
 
 <section id="coleta" class="card hidden"><h2>Pontos que serão coletados</h2>
 <p style="color:var(--muted)">Resumo que o cliente mandou, já em porcentagem: <b>100%</b> é ponto concluído; em branco é ponto ainda para coletar/concluir. Toque em um ponto para marcar 100% nesta demonstração.</p>
@@ -71,6 +99,7 @@ footer{color:var(--muted);text-align:center;padding:24px;font-size:13px}
 <div class="service"><div><b>Engenheiro</b><span>Libera serviços e vê a obra inteira</span></div><span class="pill">Acesso total</span></div>
 <div class="service"><div><b>Analista</b><span>Acompanha planejamento, medição e porcentagens</span></div><span class="pill">Planejamento</span></div>
 <div class="service"><div><b>Assistentes</b><span>Coletam os pontos em campo, em porcentagem</span></div><span class="pill">Campo</span></div>
+</section>
 </section>
 </main>
 <footer>Obra Viva · dados resumidos das plantas e da planilha de medição de dez/26 · demonstração</footer>
@@ -126,5 +155,98 @@ function createWork(e){
  document.getElementById('scheme').innerHTML=`<div class="note"><b>${name}</b> — esquema criado. Agora os serviços e pontos de coleta entram dentro de cada pavimento deste esquema.</div><div class="scheme">${cards}</div>`;
  localStorage.setItem('obra-viva-nova-obra',JSON.stringify({name,towers,floors,garage}));
 }
+
+function openWork(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');init3D();window.scrollTo({top:0,behavior:'smooth'})}
+function openNew(){openWork();showTab('nova',document.querySelectorAll('.tabs button')[2])}
+function goHome(){document.getElementById('detail').classList.add('hidden');document.getElementById('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+let sceneStarted=false;
+function init3D(){
+ if(sceneStarted||typeof THREE==='undefined')return; sceneStarted=true;
+ const box=document.getElementById('scene3d');
+ const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x0a1a30,34,72);
+ const camera=new THREE.PerspectiveCamera(42,box.clientWidth/box.clientHeight,.1,120);
+ camera.position.set(16,12,24); camera.lookAt(1,5.5,0);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(box.clientWidth,box.clientHeight);
+ box.prepend(renderer.domElement);
+ scene.add(new THREE.AmbientLight(0xbfe3ff,.95));
+ const sun=new THREE.DirectionalLight(0xffffff,1.5); sun.position.set(12,22,14); scene.add(sun);
+ const world=new THREE.Group(); scene.add(world);
+ const glass=new THREE.MeshPhysicalMaterial({color:0x9fd4ff,transparent:true,opacity:.16,roughness:.15,metalness:.05,side:THREE.DoubleSide});
+ const edgeMat=new THREE.LineBasicMaterial({color:0xcfeaff,transparent:true,opacity:.72});
+ const slabMat=new THREE.MeshStandardMaterial({color:0xd9efff,transparent:true,opacity:.34});
+ const lights=[];
+ function addBox(parent,w,h,d,x,y,z,mat){
+   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||glass); m.position.set(x,y,z); parent.add(m);
+   const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),edgeMat); e.position.copy(m.position); parent.add(e); return m;
+ }
+ function statusColor(p){return p>=70?0x22c55e:p>=35?0xf59e0b:p>=12?0x22d3ee:0xef4444}
+ function tower(x,z,pcts,w,d){
+   const g=new THREE.Group(); g.position.set(x,0,z); world.add(g);
+   const fh=.82;
+   pcts.forEach((p,i)=>{
+     const y=.45+i*fh;
+     addBox(g,w,fh*.86,d,0,y,0);
+     addBox(g,w+.18,.09,d+.18,0,y+fh*.46,0,slabMat);
+     // janelas na frente
+     for(let c=0;c<6;c++)for(let r=0;r<1;r++){
+       const win=new THREE.Mesh(new THREE.PlaneGeometry(.48,.42),new THREE.MeshBasicMaterial({color:0xeaf7ff,transparent:true,opacity:.28}));
+       win.position.set(-w/2+.75+c*(w-1.5)/5,y,d/2+.012); g.add(win);
+     }
+     // luzinhas do pavimento
+     for(let c=0;c<6;c++){
+       const lp=Math.max(0,Math.min(100,p+((i*7+c*13)%31)-15));
+       const s=new THREE.Mesh(new THREE.SphereGeometry(.11,12,12),new THREE.MeshBasicMaterial({color:statusColor(lp),transparent:true}));
+       s.position.set(-w/2+.75+c*(w-1.5)/5,y+.18,d/2+.18); s.userData.phase=(i*.7+c*1.13); g.add(s); lights.push(s);
+       const halo=new THREE.Mesh(new THREE.SphereGeometry(.24,12,12),new THREE.MeshBasicMaterial({color:statusColor(lp),transparent:true,opacity:.16}));
+       halo.position.copy(s.position); halo.userData.phase=s.userData.phase; g.add(halo); lights.push(halo);
+     }
+   });
+   // cobertura / barrilete
+   addBox(g,w*.52,.75,d*.55,0,.45+pcts.length*fh+.3,0);
+   return g;
+ }
+ const pctA=[74,76,72,70,66,63,63,59,59,57,57,57,57,57,57,4,8];
+ const pctB=[4,11,11,11,11,11,11,11,11,11,11,11,11,11,11,4,7];
+ tower(-6.2,0,pctA,6.4,4.6);
+ tower(1.4,0,pctB,6.4,4.6);
+ // garagem larga e baixa, com rampas
+ const gar=new THREE.Group(); gar.position.set(8.4,0,1.6); world.add(gar);
+ for(let i=0;i<8;i++){
+   const y=.45+i*.78;
+   addBox(gar,7.6,.62,5.4,0,y,0);
+   addBox(gar,7.85,.09,5.65,0,y+.36,0,slabMat);
+   for(let c=0;c<8;c++){
+     const p=77+((i*11+c*17)%25)-12;
+     const s=new THREE.Mesh(new THREE.SphereGeometry(.11,12,12),new THREE.MeshBasicMaterial({color:statusColor(p),transparent:true}));
+     s.position.set(-3.3+c*.95,y+.12,2.9); s.userData.phase=i+c; gar.add(s); lights.push(s);
+   }
+ }
+ // chão / grade blueprint
+ const grid=new THREE.GridHelper(42,42,0x2b6ea8,0x173d63); grid.position.y=-.02; grid.material.transparent=true; grid.material.opacity=.5; world.add(grid);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(38,18),new THREE.MeshStandardMaterial({color:0x102a47,transparent:true,opacity:.72}));
+ ground.rotation.x=-Math.PI/2; ground.position.y=-.04; world.add(ground);
+ world.position.y=-4.15; world.position.x=-2.0;
+ let dragging=false,px=0,py=0,ry=-.32,rx=.02,zoom=1.02,auto=true,pinch=0;
+ box.addEventListener('pointerdown',e=>{dragging=true;auto=false;px=e.clientX;py=e.clientY;box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!dragging)return;ry+=(e.clientX-px)*.008;rx=Math.max(-.25,Math.min(.55,rx+(e.clientY-py)*.004));px=e.clientX;py=e.clientY});
+ box.addEventListener('pointerup',()=>dragging=false);
+ box.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.7,zoom-e.deltaY*.001))},{passive:false});
+ box.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoom=Math.max(.65,Math.min(1.7,zoom+(d-pinch)*.004));pinch=d}},{passive:true});
+ box.addEventListener('touchend',()=>pinch=0);
+ function resize(){const w=box.clientWidth,h=box.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+ addEventListener('resize',resize);
+ const clock=new THREE.Clock();
+ (function animate(){
+   requestAnimationFrame(animate);
+   const t=clock.getElapsedTime();
+   if(auto)ry+=.0016;
+   world.rotation.y=ry; world.rotation.x=rx; world.scale.setScalar(zoom);
+   lights.forEach((s,i)=>{const pulse=.55+.45*Math.sin(t*3.2+s.userData.phase);s.material.opacity=.35+.65*pulse;const sc=.82+.38*pulse;s.scale.setScalar(sc)});
+   renderer.render(scene,camera);
+ })();
+}
+
 renderPoints();
+if(new URLSearchParams(location.search).has('obra'))openWork();
 </script></body></html>
