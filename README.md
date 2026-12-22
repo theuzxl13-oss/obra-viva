@@ -1,14 +1,15 @@
 # Obra Viva
 
-Primeira versão demonstrativa de um sistema de gerenciamento de obra civil, pensado como uma “secretária da obra” para a equipe de engenharia.
+Sistema de gerenciamento de obra civil, pensado como uma “secretária da obra” para a equipe de engenharia.
 
-## O que esta versão mostra
+## Versão atual
 
-- Mapa Vivo com 2 torres e um edifício garagem
-- Serviços em andamento, atrasados, pendentes e liberados
-- Registro de avanço e liberação de serviço
-- Alertas de atraso, liberação e conclusão
-- Acompanhamento físico x financeiro
-- Equipe de engenharia por função: engenheiro, analista e assistentes
+Demonstração com dados resumidos das plantas e da planilha de medição de dez/26 da obra Alto do Jardim Manacá (Imperador L03):
 
-Os dados desta demonstração são fictícios. Para a versão real, faltam a planilha de planejamento da obra, a quantidade de pavimentos e unidades, a quantidade de usuários e os modelos de FVS/checklist.
+- Torre A e Torre B: térreo, 1º ao 14º pavimento, barrilete e cobertura
+- Edifício garagem: 3º, 2º e 1º nível, térreo, 1º, 2º e 3º pavimento e cobertura
+- Realizado acumulado de 75,3% e previsão por torre/garagem
+- Pontos de coleta em porcentagem (100% = concluído)
+- Opção “Incluir nova obra”: incluir a planta (PDF/imagem), reconhecer o esquema pelo nome do arquivo, confirmar torres/pavimentos/garagem e criar o Mapa Vivo dentro desse esquema
+
+O reconhecimento automático desta demonstração usa o nome do arquivo e a confirmação manual dos campos. Ler qualquer planta sem conferência não é confiável; na versão real, a planta fica guardada na obra e o esquema confirmado recebe os serviços de cada pavimento.

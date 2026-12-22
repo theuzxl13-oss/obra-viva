@@ -1,108 +1,130 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Obra Viva — primeira versão</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obra Viva — Alto do Jardim Manacá</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--muted:#687482;--line:#e3e8ee;--blue:#1769e0;--green:#159947;--amber:#e59a00;--red:#dc3a34;--purple:#7c4dff;--teal:#0097a7}
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--muted:#687482;--line:#e3e8ee;--blue:#1769e0;--green:#159947;--amber:#e59a00;--red:#dc3a34;--teal:#0097a7}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:#101c2b;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:center;position:sticky;top:0;z-index:5}
+header{background:#101c2b;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;gap:14px;align-items:center;position:sticky;top:0;z-index:5}
 header h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:#b9c6d4;font-size:13px}.live{background:#123d27;color:#7ee2a8;border:1px solid #1f6b43;padding:7px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
 main{max-width:1180px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(20,35,55,.04)}
-.metric small{color:var(--muted)}.metric strong{display:block;font-size:30px;margin:5px 0}.bar{height:9px;background:#e9eef4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
-.tabs{display:flex;gap:8px;margin:18px 0;overflow:auto}.tabs button,.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:650;cursor:pointer}.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-.layout{display:grid;grid-template-columns:1.55fr .9fr;gap:14px}.buildings{display:grid;grid-template-columns:1fr 1fr .72fr;gap:14px;align-items:end}.building h3{margin:0 0 4px}.building p{margin:0 0 12px;color:var(--muted);font-size:13px}
-.floor{display:grid;grid-template-columns:42px repeat(4,1fr);gap:5px;align-items:center;margin:5px 0}.floor span{font-size:12px;color:var(--muted);font-weight:700}.unit{height:28px;border-radius:7px;border:1px solid rgba(0,0,0,.06);cursor:pointer}.done{background:#bfe8cb}.doing{background:#bcd7ff}.late{background:#ffc4c0}.pending{background:#e8edf2}.released{background:#d9ccff}
-.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;color:var(--muted);font-size:13px}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-h2{font-size:19px;margin:0 0 12px}.alert,.service{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#fff}.alert{border-left:5px solid var(--amber)}.alert.red{border-left-color:var(--red)}.alert.green{border-left-color:var(--green)}
-.alert b,.service b{display:block}.alert span,.service span{color:var(--muted);font-size:13px}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf3ff;color:#1559b8;font-size:12px;font-weight:700;margin-top:7px}
-.service{display:flex;justify-content:space-between;gap:12px;align-items:center}.service .pct{font-size:20px;font-weight:800}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{border:0;border-radius:9px;padding:8px 10px;font-weight:700;cursor:pointer;background:#edf3ff;color:#1559b8}.actions button.release{background:#efe9ff;color:#5b35c9}
-.note{background:#fff8e6;border:1px solid #f2d58a;border-radius:14px;padding:14px;margin-top:14px}.hidden{display:none}footer{color:var(--muted);text-align:center;padding:24px;font-size:13px}
-@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.buildings{grid-template-columns:1fr 1fr}.building.garage{grid-column:1/-1}header{align-items:flex-start}.live{display:none}}
-@media(max-width:520px){main{padding:12px}.grid{grid-template-columns:1fr 1fr}.buildings{grid-template-columns:1fr}.service{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
-<body>
-<header><div><h1>Obra Viva</h1><p>Secretária da obra · 2 torres + edifício garagem · dados de exemplo</p></div><div class="live">● Atualizado agora</div></header>
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:29px;margin:5px 0}.bar{height:9px;background:#e9eef4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.tabs{display:flex;gap:8px;margin:18px 0;overflow:auto}.tabs button,.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:650;cursor:pointer;white-space:nowrap}.tabs button.active,.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.layout{display:grid;grid-template-columns:1.6fr .85fr;gap:14px}.buildings{display:grid;grid-template-columns:1fr 1fr .75fr;gap:14px}.building h3{margin:0 0 3px}.building p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.floor{display:grid;grid-template-columns:64px 1fr 42px;gap:7px;align-items:center;margin:6px 0;font-size:12px}.floor b{color:var(--muted)}.floor em{font-style:normal;text-align:right;font-weight:700}
+h2{font-size:19px;margin:0 0 12px}.alert,.service{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#fff}.alert{border-left:5px solid var(--amber)}.alert.green{border-left-color:var(--green)}.alert.blue{border-left-color:var(--blue)}
+.alert b,.service b{display:block}.alert span,.service span{color:var(--muted);font-size:13px}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf3ff;color:#1559b8;font-size:12px;font-weight:700;margin-top:7px}.pill.done{background:#e4f6ea;color:#0d6e32}.pill.todo{background:#fff3d6;color:#8a5a00}
+.service{display:flex;justify-content:space-between;gap:12px;align-items:center}.note{background:#fff8e6;border:1px solid #f2d58a;border-radius:14px;padding:14px;margin-top:14px}.hidden{display:none}
+form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label{font-size:13px;font-weight:650;color:var(--muted)}input,select{width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.upload{border:2px dashed #b9c9dc;border-radius:16px;padding:20px;text-align:center;background:#f8fbff;margin-bottom:14px}.upload img{max-width:100%;max-height:260px;border-radius:12px;margin-top:12px}
+.scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.scheme div{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.scheme b{display:block;margin-bottom:7px}.scheme span{display:block;color:var(--muted);font-size:12px;line-height:1.7}
+footer{color:var(--muted);text-align:center;padding:24px;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.buildings{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr 1fr}.live{display:none}}
+@media(max-width:540px){main{padding:12px}.buildings,form{grid-template-columns:1fr}.service{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header><div><h1>Obra Viva</h1><p>Alto do Jardim Manacá (Imperador L03) · Torre A, Torre B e Ed. Garagem</p></div><div class="live">● Planilha de dez/26</div></header>
 <main>
 <section class="grid">
-<div class="card metric"><small>Avanço físico</small><strong id="physical">46%</strong><div class="bar"><i id="physicalBar" style="width:46%"></i></div></div>
-<div class="card metric"><small>Acompanhamento financeiro</small><strong>43%</strong><div class="bar"><i style="width:43%;background:var(--teal)"></i></div></div>
-<div class="card metric"><small>Serviços em andamento</small><strong>18</strong><small>em 9 pavimentos</small></div>
-<div class="card metric"><small>Alertas de hoje</small><strong style="color:var(--red)">4</strong><small>2 atrasos · 2 liberações</small></div>
+<div class="card metric"><small>Realizado acumulado</small><strong>75,3%</strong><div class="bar"><i style="width:75.3%"></i></div></div>
+<div class="card metric"><small>Torre A · previsão</small><strong>81,7%</strong><div class="bar"><i style="width:81.7%;background:var(--green)"></i></div></div>
+<div class="card metric"><small>Torre B · previsão</small><strong>71,2%</strong><div class="bar"><i style="width:71.2%;background:var(--amber)"></i></div></div>
+<div class="card metric"><small>Ed. Garagem · previsão</small><strong>77,5%</strong><div class="bar"><i style="width:77.5%;background:var(--teal)"></i></div></div>
 </section>
-
 <nav class="tabs">
 <button class="active" onclick="showTab('mapa',this)">Mapa Vivo</button>
-<button onclick="showTab('servicos',this)">Serviços</button>
-<button onclick="showTab('alertas',this)">Alertas</button>
+<button onclick="showTab('coleta',this)">Pontos de coleta</button>
+<button onclick="showTab('nova',this)">＋ Incluir nova obra</button>
 <button onclick="showTab('equipe',this)">Equipe</button>
 </nav>
 
 <section id="mapa" class="layout">
 <div class="card"><h2>Mapa Vivo da obra</h2><div class="buildings" id="buildings"></div>
-<div class="legend"><span><i class="dot done"></i>Concluído</span><span><i class="dot doing"></i>Em andamento</span><span><i class="dot late"></i>Atrasado</span><span><i class="dot released"></i>Liberado</span><span><i class="dot pending"></i>Pendente</span></div>
-<p style="color:var(--muted);font-size:13px">Toque em uma unidade para ver o serviço. Na versão real, pavimentos e unidades virão da planta e da planilha do cliente.</p></div>
-<aside class="card"><h2>Precisa de atenção</h2>
-<div class="alert red"><b>Distribuição elétrica atrasada</b><span>Torre A · 8º pavimento · previsto para ontem</span><br><span class="pill">Atraso</span></div>
-<div class="alert"><b>Impermeabilização aguardando liberação</b><span>Torre B · 6º pavimento · áreas frias</span><br><span class="pill">Liberação</span></div>
-<div class="alert green"><b>Alvenaria concluída</b><span>Torre A · 10º pavimento · registrada às 10h42</span><br><span class="pill">Concluído</span></div>
-<div class="alert"><b>Contrapiso começa amanhã</b><span>Edifício garagem · nível 2</span><br><span class="pill">Amanhã</span></div>
-</aside>
-</section>
+<p style="color:var(--muted);font-size:13px">Torres: térreo, 1º ao 14º pavimento, barrilete e cobertura, conforme as elevações. Garagem: 3º, 2º e 1º nível, térreo, 1º, 2º e 3º pavimento e cobertura, conforme os cortes. A barra de cada pavimento resume os serviços marcados na aba de acompanhamento da planilha.</p></div>
+<aside class="card"><h2>Leitura da planilha</h2>
+<div class="alert green"><b>Meta do período batida</b><span>Realizado no período: 0,77% · meta: 0,77%</span></div>
+<div class="alert blue"><b>Torre A mais avançada</b><span>Previsão de 81,7%, contra 71,2% da Torre B.</span></div>
+<div class="alert"><b>Área externa é o ponto fraco</b><span>Previsão de apenas 13,4% na planilha.</span></div>
+<div class="alert"><b>Fundação quase fechada</b><span>Previsão de 95,4%.</span></div>
+</aside></section>
 
-<section id="servicos" class="card hidden"><h2>Serviços da obra</h2><div id="serviceList"></div></section>
+<section id="coleta" class="card hidden"><h2>Pontos que serão coletados</h2>
+<p style="color:var(--muted)">Resumo que o cliente mandou, já em porcentagem: <b>100%</b> é ponto concluído; em branco é ponto ainda para coletar/concluir. Toque em um ponto para marcar 100% nesta demonstração.</p>
+<div id="points"></div></section>
 
-<section id="alertas" class="card hidden"><h2>Alertas da secretária da obra</h2>
-<div class="alert red"><b>07h30 — Serviço atrasado</b><span>Distribuição elétrica, Torre A, 8º pavimento.</span></div>
-<div class="alert"><b>09h10 — Liberação pendente</b><span>Impermeabilização das áreas frias, Torre B, 6º pavimento.</span></div>
-<div class="alert green"><b>10h42 — Serviço concluído</b><span>Alvenaria de vedação, Torre A, 10º pavimento.</span></div>
-<div class="note"><b>Próxima etapa:</b> estes alertas podem também chegar no WhatsApp da equipe. Na primeira versão, eles já aparecem aqui para todos ao mesmo tempo.</div>
+<section id="nova" class="card hidden"><h2>Incluir nova obra pela planta</h2>
+<div class="upload"><b>1. Inclua a planta da obra</b><p style="color:var(--muted)">PDF ou imagem. O sistema lê o nome do arquivo e sugere o esquema; você confirma os campos antes de criar.</p>
+<input type="file" id="plantFile" accept=".pdf,image/*" onchange="readPlant(this)"><div id="plantPreview"></div></div>
+<p><b>2. Confira o esquema reconhecido</b></p>
+<form onsubmit="createWork(event)">
+<label>Nome da obra<input id="workName" value="Nova obra" required></label>
+<label>Torres / blocos<input id="towers" type="number" min="1" max="10" value="2" required></label>
+<label>Pavimentos por torre<input id="floors" type="number" min="1" max="60" value="14" required></label>
+<label>Tem térreo?<select id="ground"><option>Sim</option><option>Não</option></select></label>
+<label>Tem barrilete/cobertura?<select id="roof"><option>Sim</option><option>Não</option></select></label>
+<label>Níveis do garagem<input id="garage" type="number" min="0" max="20" value="7" required></label>
+<button class="btn primary" type="submit">3. Criar esquema da obra</button>
+</form>
+<div id="scheme"></div>
+<div class="note"><b>Como funciona de verdade:</b> nesta demonstração, o reconhecimento usa o nome do arquivo (ex.: TOA = Torre A, TOB = Torre B, EDG = Ed. Garagem) e a sua confirmação dos campos. Ler qualquer planta automaticamente, sem conferência, não é confiável; na versão real, a planta fica guardada na obra e o esquema confirmado vira o Mapa Vivo, já com os serviços dentro de cada pavimento.</div>
 </section>
 
 <section id="equipe" class="card hidden"><h2>Equipe de engenharia</h2>
 <div class="service"><div><b>Engenheiro</b><span>Libera serviços e vê a obra inteira</span></div><span class="pill">Acesso total</span></div>
-<div class="service"><div><b>Analista</b><span>Acompanha planejamento, prazos e percentuais</span></div><span class="pill">Planejamento</span></div>
-<div class="service"><div><b>Assistentes</b><span>Registram início, progresso e conclusão em campo</span></div><span class="pill">Campo</span></div>
+<div class="service"><div><b>Analista</b><span>Acompanha planejamento, medição e porcentagens</span></div><span class="pill">Planejamento</span></div>
+<div class="service"><div><b>Assistentes</b><span>Coletam os pontos em campo, em porcentagem</span></div><span class="pill">Campo</span></div>
 </section>
-
-<div class="note"><b>Primeira versão para demonstração.</b> Os nomes, pavimentos, percentuais e serviços acima são exemplos. Para virar a versão real, faltam a planilha de planejamento, a quantidade de pavimentos/unidades de cada torre e do garagem, quantas pessoas vão usar e os modelos de FVS.</div>
 </main>
-<footer>Obra Viva · primeira versão · dados fictícios para apresentação</footer>
+<footer>Obra Viva · dados resumidos das plantas e da planilha de medição de dez/26 · demonstração</footer>
 <script>
-const buildings=[
-{name:'Torre A',sub:'Exemplo: 12 pavimentos',floors:12,seed:1},
-{name:'Torre B',sub:'Exemplo: 12 pavimentos',floors:12,seed:2},
-{name:'Ed. Garagem',sub:'Exemplo: 4 níveis',floors:4,seed:3,garage:true}
-];
-const states=['done','done','doing','pending','released','late'];
-function stateFor(seed,f,u){if(f<4)return 'done';if(f<7)return (u+seed)%4===0?'doing':'done';if(f===8&&seed===1&&u===2)return 'late';if(f<10)return ['doing','pending','released','pending'][(u+seed)%4];return 'pending'}
-const wrap=document.getElementById('buildings');
-buildings.forEach(b=>{
- const div=document.createElement('div');div.className='building'+(b.garage?' garage':'');
- div.innerHTML=`<h3>${b.name}</h3><p>${b.sub}</p>`;
- for(let f=b.floors;f>=1;f--){
-  const row=document.createElement('div');row.className='floor';row.innerHTML=`<span>${f}º</span>`;
-  for(let u=1;u<=4;u++){const btn=document.createElement('button');btn.className='unit '+stateFor(b.seed,f,u);btn.title=`${b.name} · ${f}º pavimento · unidade ${u}`;btn.onclick=()=>alert(`${b.name} · ${f}º pavimento · unidade ${u}\n\nServiço de exemplo: distribuição elétrica\nSituação: ${btn.className.includes('late')?'atrasado':btn.className.includes('doing')?'em andamento':btn.className.includes('done')?'concluído':btn.className.includes('released')?'liberado':'pendente'}`);row.appendChild(btn)}
-  div.appendChild(row);
- }
- wrap.appendChild(div);
-});
-let services=[
-{name:'Alvenaria de vedação',where:'Torre A · 10º pavimento',pct:100,status:'Concluído'},
-{name:'Distribuição elétrica',where:'Torre A · 8º pavimento',pct:65,status:'Atrasado'},
-{name:'Impermeabilização áreas frias',where:'Torre B · 6º pavimento',pct:80,status:'Aguardando liberação'},
-{name:'Contrapiso',where:'Edifício garagem · nível 2',pct:0,status:'Começa amanhã'},
-{name:'Revestimento cerâmico',where:'Torre B · 5º pavimento',pct:35,status:'Em andamento'}
-];
-function renderServices(){
- document.getElementById('serviceList').innerHTML=services.map((s,i)=>`<div class="service"><div><b>${s.name}</b><span>${s.where} · ${s.status}</span><div class="bar" style="width:min(420px,70vw);margin-top:8px"><i style="width:${s.pct}%"></i></div></div><div><div class="pct">${s.pct}%</div><div class="actions"><button onclick="advance(${i})">Registrar avanço</button><button class="release" onclick="release(${i})">Liberar</button></div></div></div>`).join('');
+// Percentual por pavimento resumido da aba "Acompanhamento" da planilha (serviços marcados por pavimento)
+const torreA=[['Cobertura',8],['Barrilete',4],['14º',54],['13º',57],['12º',57],['11º',57],['10º',57],['9º',57],['8º',59],['7º',59],['6º',63],['5º',63],['4º',66],['3º',70],['2º',72],['1º',76],['Térreo',74]];
+const torreB=[['Cobertura',7],['Barrilete',4],['14º',11],['13º',11],['12º',11],['11º',11],['10º',11],['9º',11],['8º',11],['7º',11],['6º',11],['5º',11],['4º',11],['3º',11],['2º',11],['1º',11],['Térreo',4]];
+const garagem=[['Cobertura',null],['3º pav.',null],['2º pav.',null],['1º pav.',null],['Térreo',null],['1º nível',null],['2º nível',null],['3º nível',null]];
+function building(name,sub,floors,color){
+ return `<div class="building"><h3>${name}</h3><p>${sub}</p>`+floors.map(([f,p])=>`<div class="floor"><b>${f}</b><div class="bar"><i style="width:${p??77.5}%;background:${color}"></i></div><em>${p===null?'—':p+'%'}</em></div>`).join('')+'</div>';
 }
-function advance(i){services[i].pct=Math.min(100,services[i].pct+10);services[i].status=services[i].pct===100?'Concluído':'Em andamento';renderServices()}
-function release(i){services[i].status='Liberado';renderServices();alert('Serviço liberado. Na versão real, a equipe recebe o alerta na hora.')}
-function showTab(id,btn){['mapa','servicos','alertas','equipe'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-renderServices();
-</script>
-</body>
-</html>
+document.getElementById('buildings').innerHTML=
+ building('Torre A','Térreo + 14 pav. + cobertura',torreA,'#159947')+
+ building('Torre B','Térreo + 14 pav. + cobertura',torreB,'#e59a00')+
+ building('Ed. Garagem','3 níveis + térreo + 3 pav.',garagem,'#0097a7');
+
+let points=[
+['Forro/Sanca de Gesso','13º · Torre A',100],['Enfiação Sistemas','13º · Torre A',100],['Quadros Elétricos (Disjuntores)','6º · Torre A',null],['Masseamento/Lixamento','5º · Torre A',100],['Bancada Cozinha','2º · Torre A',100],['Esquadrias de Alumínio Terraço','1º · Torre A',null],['Contrapiso Hall','Térreo · Torre A',null],
+['Impermeabilização','13º · Torre B',null],['Dutos de Exaustão','11º · Torre B',100],['Testes Hidráulicos','8º · Torre B',null],['Shaft em Drywall','4º · Torre B',null],['Pisos Cerâmicos','3º · Torre B',null],['Enfiação Sistemas','1º · Torre B',100],['Prumada Elétrica','Térreo · Torre B',null],
+['Estrutura da Rampa','2º/3º · Ed. Garagem',null],['Regularização da Estrutura','Térreo · Ed. Garagem',null],['Pilares','3º pav. · Ed. Garagem',null],['Laje/Viga','3º pav. · Ed. Garagem',null]
+];
+function renderPoints(){
+ document.getElementById('points').innerHTML=points.map((p,i)=>`<div class="service"><div><b>${p[0]}</b><span>${p[1]}</span><br><span class="pill ${p[2]===100?'done':'todo'}">${p[2]===100?'100% · concluído':'a coletar'}</span></div><button class="btn" onclick="mark(${i})">${p[2]===100?'Reabrir':'Marcar 100%'}</button></div>`).join('');
+}
+function mark(i){points[i][2]=points[i][2]===100?null:100;renderPoints()}
+function showTab(id,btn){['mapa','coleta','nova','equipe'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function readPlant(input){
+ const f=input.files[0]; if(!f)return;
+ const name=f.name.toUpperCase(); const hints=[];
+ if(name.includes('TOA'))hints.push('Torre A');
+ if(name.includes('TOB'))hints.push('Torre B');
+ if(name.includes('EDG'))hints.push('Ed. Garagem');
+ if(name.includes('ELV'))hints.push('folha de elevação');
+ if(name.includes('CRT'))hints.push('folha de cortes');
+ document.getElementById('plantPreview').innerHTML=`<p><b>Arquivo:</b> ${f.name}</p><p style="color:var(--muted)">${hints.length?'Reconhecido pelo nome: '+hints.join(' · '):'Não reconheci o padrão no nome; confira os campos abaixo.'}</p>`;
+ if(f.type.startsWith('image/')){const img=document.createElement('img');img.src=URL.createObjectURL(f);document.getElementById('plantPreview').appendChild(img)}
+}
+function createWork(e){
+ e.preventDefault();
+ const name=document.getElementById('workName').value;
+ const towers=+document.getElementById('towers').value;
+ const floors=+document.getElementById('floors').value;
+ const garage=+document.getElementById('garage').value;
+ let cards='';
+ for(let t=1;t<=towers;t++){
+  let rows='';
+  if(document.getElementById('roof').value==='Sim')rows+='<span>Cobertura / barrilete</span>';
+  for(let f=floors;f>=1;f--)rows+=`<span>${f}º pavimento</span>`;
+  if(document.getElementById('ground').value==='Sim')rows+='<span>Térreo</span>';
+  cards+=`<div><b>Torre ${String.fromCharCode(64+t)}</b>${rows}</div>`;
+ }
+ if(garage>0){let rows='';for(let g=garage;g>=1;g--)rows+=`<span>Nível ${g}</span>`;cards+=`<div><b>Ed. Garagem</b>${rows}</div>`}
+ document.getElementById('scheme').innerHTML=`<div class="note"><b>${name}</b> — esquema criado. Agora os serviços e pontos de coleta entram dentro de cada pavimento deste esquema.</div><div class="scheme">${cards}</div>`;
+ localStorage.setItem('obra-viva-nova-obra',JSON.stringify({name,towers,floors,garage}));
+}
+renderPoints();
+</script></body></html>
